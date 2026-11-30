@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "eda-graphs: LEF/DEF/Verilog to graphs and feature maps for ML-based VLSI design"
+authors:
+  - family-names: Kumari
+    given-names: Sanjana
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/sanjana314/eda-graphs"

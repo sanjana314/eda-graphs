@@ -1,0 +1,109 @@
+# Tiny illustrative cell library for tests (not a real PDK)
+VERSION 5.8 ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+
+MACRO INV_X1
+  CLASS CORE ;
+  ORIGIN 0 0 ;
+  SIZE 0.38 BY 1.4 ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+        RECT 0.06 0.5 0.12 0.7 ;
+    END
+  END A
+  PIN ZN
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+        RECT 0.26 0.2 0.32 1.2 ;
+    END
+  END ZN
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+  END VDD
+  OBS
+    LAYER metal1 ;
+      RECT 0 0 0.38 0.1 ;
+  END
+END INV_X1
+
+MACRO NAND2_X1
+  CLASS CORE ;
+  SIZE 0.57 BY 1.4 ;
+  PIN A1
+    DIRECTION INPUT ;
+    PORT
+      LAYER metal1 ;
+        RECT 0.06 0.5 0.14 0.7 ;
+    END
+  END A1
+  PIN A2
+    DIRECTION INPUT ;
+    PORT
+      LAYER metal1 ;
+        RECT 0.2 0.5 0.28 0.7 ;
+    END
+  END A2
+  PIN ZN
+    DIRECTION OUTPUT ;
+    PORT
+      LAYER metal1 ;
+        RECT 0.45 0.2 0.51 1.2 ;
+    END
+  END ZN
+END NAND2_X1
+
+MACRO DFF_X1
+  CLASS CORE ;
+  SIZE 3.23 BY 1.4 ;
+  PIN D
+    DIRECTION INPUT ;
+    PORT
+      LAYER metal1 ;
+        RECT 0.1 0.6 0.2 0.8 ;
+    END
+  END D
+  PIN CK
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER metal1 ;
+        RECT 1.0 0.6 1.1 0.8 ;
+    END
+  END CK
+  PIN Q
+    DIRECTION OUTPUT ;
+    PORT
+      LAYER metal1 ;
+        RECT 3.0 0.2 3.1 1.2 ;
+    END
+  END Q
+END DFF_X1
+
+MACRO SRAM_8x8
+  CLASS BLOCK ;
+  SIZE 20 BY 20 ;
+  PIN ADDR
+    DIRECTION INPUT ;
+    PORT
+      LAYER metal2 ;
+        RECT 0 9 1 11 ;
+    END
+  END ADDR
+  PIN DOUT
+    DIRECTION OUTPUT ;
+    PORT
+      LAYER metal2 ;
+        RECT 19 9 20 11 ;
+    END
+  END DOUT
+END SRAM_8x8
+
+END LIBRARY

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eda-graphs"
+version = "0.1.0"
+description = "Turn LEF/DEF/Verilog into graphs and feature maps for machine-learning-based VLSI design."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Sanjana Kumari" }]
+keywords = ["eda", "vlsi", "def", "lef", "verilog", "gnn", "graph", "congestion", "placement", "ml4eda", "openroad"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.24", "networkx>=3.0"]
+
+[project.optional-dependencies]
+pyg = ["torch>=2.1", "torch_geometric>=2.4"]
+dev = ["pytest>=7", "pytest-cov", "ruff>=0.5", "matplotlib"]
+
+[project.scripts]
+eda-graphs = "eda_graphs.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sanjana314/eda-graphs"
+Issues = "https://github.com/sanjana314/eda-graphs/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eda_graphs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
